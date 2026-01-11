@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portofolio Struktur Data - Rizqi Ghani Adinata</title>
+    <style>
+        /* CSS MODERN & RESPONSIF */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #e2e8f0;
+            --primary: #3b82f6;
+            --accent: #10b981;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- LOGIN SCREEN RESPONSIVE --- */
+        #loginScreen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #020617;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .login-box {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.3);
+            text-align: center;
+            border: 1px solid var(--primary);
+            width: 100%;
+            max-width: 400px; /* Maksimal lebar di HP */
+        }
+
+        /* --- DASHBOARD --- */
+        #dashboard {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        h1 { margin: 0; font-size: 1.5rem; }
+        h3 { margin: 5px 0 0; font-weight: normal; color: #bfdbfe; font-size: 0.9rem; }
+
+        /* --- GRID MENU RESPONSIVE --- */
+        .menu-grid {
+            display: grid;
+            /* Auto fit: akan menata tombol otomatis sesuai lebar layar */
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: var(--card-bg);
+            color: white;
+            border: 1px solid #475569;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.2s;
+            /* Agar tombol enak ditekan di HP */
+            min-height: 50px; 
+            touch-action: manipulation;
+        }
+
+        button:active { transform: scale(0.95); }
+        button:hover { border-color: var(--primary); background-color: #1e3a8a; }
+
+        /* --- DISPLAY PANEL --- */
+        .display-panel {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            min-height: 300px;
+            margin-bottom: 50px;
+        }
+
+        .output-text {
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            color: #4ade80;
+            font-size: 0.9rem;
+            background: #020617;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto; /* Scroll jika teks kepanjangan di HP */
+        }
+
+        /* --- VISUALISASI --- */
+        .visual-container {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            justify-content: center;
+            flex-wrap: wrap; /* Agar kotak turun ke bawah kalau layar sempit */
+            padding: 10px;
+            background: var(--card-bg);
+            border-radius: 8px;
+        }
+
+        .box {
+            width: 50px;
+            height: 50px;
+            background: #f59e0b;
+            color: black;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+        /* --- KONTROL INPUT --- */
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column; /* Default stack ke bawah di HP */
+            gap: 10px;
+            display: none;
+        }
+
+        input[type="number"] {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #334155;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-group button { flex: 1; }
+        .btn-add { background-color: var(--accent); border: none; }
+        .btn-del { background-color: var(--danger); border: none; }
+
+        /* --- MEDIA QUERY KHUSUS LAPTOP/TABLET --- */
+        @media (min-width: 768px) {
+            .controls { flex-direction: row; justify-content: center; }
+            h1 { font-size: 2rem; }
+            h3 { font-size: 1.1rem; }
+            .box { width: 60px; height: 60px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="loginScreen">
+        <div class="login-box">
+            <h2 style="color: var(--primary); margin-top:0;">SYSTEM ACCESS</h2>
+            <p style="color: #94a3b8;">Portofolio Struktur Data<br><strong>Rizqi Ghani Adinata</strong></p>
+            <div style="margin: 20px 0; border-bottom: 1px solid #334155;"></div>
+            <p style="font-size: 0.8rem; color: #64748b;">Tap button to enter</p>
+            <button onclick="masukSistem()" style="width: 100%; background: var(--primary); border: none;">
+                BUKA PORTOFOLIO
+            </button>
+        </div>
+    </div>
+
+    <div id="dashboard">
+        <header>
+            <h1>PORTOFOLIO STRUKTUR DATA</h1>
+            <h3>Rizqi Ghani Adinata (Semester 3)</h3>
+        </header>
+
+        <div class="menu-grid">
+            <button onclick="bukaMenu(1)">1. Array 2D</button>
+            <button onclick="bukaMenu(2)">2. Array 3D</button>
+            <button onclick="bukaMenu(3)">3. Pointer</button>
+            <button onclick="bukaMenu(4)">4. Linked List</button>
+            <button onclick="bukaMenu(5)">5. Queue</button>
+            <button onclick="bukaMenu(6)">6. Stack</button>
+            <button onclick="bukaMenu(7)">7. Sorting</button>
+            <button onclick="bukaMenu(8)">8. Searching</button>
+            <button onclick="bukaMenu(9)">9. Graph</button>
+            <button onclick="bukaMenu(10)">10. Tree</button>
+        </div>
+
+        <div class="display-panel">
+            <h3 id="judulMenu" style="margin-top: 0; color: var(--primary);">Selamat Datang</h3>
+            <div id="teksOutput" class="output-text">Pilih menu di atas untuk melihat demo.</div>
+            
+            <div id="visualArea" class="visual-container"></div>
+            
+            <div id="kontrolInput" class="controls">
+                <input type="number" id="inputAngka" placeholder="Angka">
+                <div class="btn-group">
+                    <button class="btn-add" onclick="aksiTambah()">Tambah</button>
+                    <button class="btn-del" onclick="aksiHapus()">Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let stackData = [];
+        let queueData = [];
+        let menuAktif = 0;
+
+        function masukSistem() {
+            const login = document.getElementById('loginScreen');
+            login.style.opacity = '0';
+            setTimeout(() => {
+                login.style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+            }, 300);
+        }
+
+        function bukaMenu(nomor) {
+            menuAktif = nomor;
+            const judul = document.getElementById('judulMenu');
+            const teks = document.getElementById('teksOutput');
+            const visual = document.getElementById('visualArea');
+            const kontrol = document.getElementById('kontrolInput');
+            
+            visual.innerHTML = '';
+            kontrol.style.display = 'none';
+            teks.style.display = 'block';
+            
+            // Scroll ke bawah sedikit agar user melihat output di HP
+            if(window.innerWidth < 768) {
+                document.querySelector('.display-panel').scrollIntoView({behavior: "smooth"});
+            }
+
+            switch(nomor) {
+                case 1:
+                    judul.innerText = "1. Array 2 Dimensi (Matriks)";
+                    teks.innerText = "Penjumlahan Matriks:\n\n[ 10  20 ] + [ 1  2 ] = [ 11  22 ]\n[ 30  40 ]   [ 3  4 ]   [ 33  44 ]";
+                    break;
+                case 2:
+                    judul.innerText = "2. Array 3 Dimensi";
+                    teks.innerText = "Akses Data Layer:\nA[0][0][0] = 12\nA[1][1][1] = 36\nA[2][2][3] = 50";
+                    break;
+                case 3:
+                    judul.innerText = "3. Pointer";
+                    teks.innerText = "Simulasi Memori:\nVar X = 100\nAlamat X = 0x7ffee1\nPointer P -> 0x7ffee1";
+                    break;
+                case 4:
+                    judul.innerText = "4. Linked List";
+                    teks.innerText = "HEAD -> [10] -> [20] -> [30] -> NULL";
+                    renderKotak([10, 20, 30]);
+                    break;
+                case 5:
+                    judul.innerText = "5. Queue (Antrian)";
+                    teks.style.display = 'none'; // Sembunyikan teks, fokus visual
+                    kontrol.style.display = 'flex';
+                    if(queueData.length === 0) visual.innerHTML = '<span style="color:gray">Antrian Kosong</span>';
+                    else renderKotak(queueData);
+                    break;
+                case 6:
+                    judul.innerText = "6. Stack (Tumpukan)";
+                    teks.style.display = 'none';
+                    kontrol.style.display = 'flex';
+                    if(stackData.length === 0) visual.innerHTML = '<span style="color:gray">Tumpukan Kosong</span>';
+                    else renderKotak(stackData);
+                    break;
+                case 7:
+                    judul.innerText = "7. Sorting (Bubble)";
+                    let acak = [64, 34, 25, 12, 22];
+                    teks.innerText = "Awal: " + acak.join(", ") + "\n";
+                    acak.sort((a,b) => a-b);
+                    teks.innerText += "Urut: " + acak.join(", ");
+                    renderKotak(acak);
+                    break;
+                case 8:
+                    judul.innerText = "8. Searching";
+                    teks.innerText = "Cari angka 80 di [10, 50, 30, 80]...\n\n10? Tidak\n50? Tidak\n30? Tidak\n80? KETEMU!";
+                    break;
+                case 9:
+                    judul.innerText = "9. Graph";
+                    teks.innerText = "   A B C\nA [0 1 1]\nB [1 0 0]\nC [1 0 0]";
+                    break;
+                case 10:
+                    judul.innerText = "10. Tree";
+                    teks.innerText = "    50\n   /  \\\n 30    70";
+                    break;
+            }
+        }
+
+        function aksiTambah() {
+            let val = document.getElementById('inputAngka').value;
+            if(val == "") return;
+            
+            if (menuAktif == 5) { // Queue
+                if(queueData.length >= 6) alert("Penuh!");
+                else queueData.push(val);
+                renderKotak(queueData);
+            } else if (menuAktif == 6) { // Stack
+                if(stackData.length >= 6) alert("Penuh!");
+                else stackData.push(val);
+                renderKotak(stackData);
+            }
+            document.getElementById('inputAngka').value = "";
+        }
+
+        function aksiHapus() {
+            if (menuAktif == 5) {
+                queueData.shift();
+                renderKotak(queueData);
+                if(queueData.length===0) document.getElementById('visualArea').innerHTML = '<span style="color:gray">Antrian Kosong</span>';
+            } else if (menuAktif == 6) {
+                stackData.pop();
+                renderKotak(stackData);
+                if(stackData.length===0) document.getElementById('visualArea').innerHTML = '<span style="color:gray">Tumpukan Kosong</span>';
+            }
+        }
+
+        function renderKotak(arr) {
+            const visual = document.getElementById('visualArea');
+            visual.innerHTML = '';
+            let displayArr = (menuAktif == 6) ? [...arr].reverse() : arr;
+            displayArr.forEach(item => {
+                let div = document.createElement('div');
+                div.className = 'box';
+                div.innerText = item;
+                visual.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
